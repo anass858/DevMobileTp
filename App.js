@@ -1,11 +1,14 @@
 // App.js
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import ProductScreen from './src/screens/ProductScreen';
 
 export default function App() {
   return (
     <View style={styles.container}>
+      {/* Texte supplémentaire ajouté */}
+      <Text style={styles.title}>Bienvenue dans mon Application E-commerce</Text>
+      
       <ProductScreen />
       <StatusBar style="auto" />
     </View>
@@ -16,7 +19,13 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#fff',
-    justifyContent: 'center',
-    paddingTop: 50, // Pour éviter la barre de statut en haut (optionnel)
+    paddingTop: 50,
+  },
+  title: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    textAlign: 'center',
+    marginVertical: 10,
+    color: '#333',
   },
 });
