@@ -1,46 +1,53 @@
-// src/screens/ProductScreen.js
-import React from 'react';
-import { StyleSheet, FlatList, Image, View } from 'react-native';
-import products from '../data/products';
+import { StyleSheet, Image, FlatList, Pressable, Text } from 'react-native';
+import { useSelector, useDispatch } from 'react-redux';
+import { productsSlice } from '../store/productsSlice';
 
-export default function ProductScreen() {
+export default function ProductsScreen({ navigation }) {
+  const dispatch = useDispatch();
+  const products = useSelector((state) => state.products.products);
+
   return (
-    <View style={styles.container}>
-      <FlatList
-        data={products}
-        keyExtractor={(item) => item.id.toString()}
-        numColumns={2} // Active l'affichage en 2 colonnes
-        renderItem={({ item }) => (
-          <View style={styles.itemContainer}>
-            <Image
-              source={{ uri: item.image }}
-              style={styles.image}
-              resizeMode="contain"
-            />
-          </View>
-        )}
-      />
-    </View>
+    <FlatList
+      data={products}
+      renderItem={({ item }) => (
+        <Pressable
+          style={styles.itemContainer}
+          onPress={() => {
+            // mettre à jour le produit sélectionné
+            dispatch(productsSlice.actions.setSelectedProduct(item.id));
+            navigation.navigate('Product Detail');
+          }}
+        >
+          <Image source={{ uri: item.image }} style={styles.image} />
+          <Text style={styles.name} numberOfLines={1}>
+            {item.name}
+          </Text>
+          <Text style={styles.price}>${item.price.toFixed(2)}</Text>
+        </Pressable>
+      )}
+      numColumns={2}
+      keyExtractor={(item) => item.id.toString()}
+    />
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    paddingHorizontal: 5,
-  },
-  itemContainer: {
-    flex: 1,
-    margin: 5,
-    backgroundColor: '#f9f9f9',
-    borderRadius: 8,
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: 10,
-  },
   image: {
     width: '100%',
-    aspectRatio: 1, // Garde l'image carrée
+    aspectRatio: 1,
+  },
+  itemContainer: {
+    width: '50%',
+    padding: 5,
+  },
+  name: {
+    fontSize: 14,
+    fontWeight: '600',
+    marginTop: 4,
+  },
+  price: {
+    fontSize: 14,
+    color: '#007AFF',
+    fontWeight: '700',
   },
 });
